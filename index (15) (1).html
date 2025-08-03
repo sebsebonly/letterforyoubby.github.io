@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Letter for My Baby 💜</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #b087cc, #e5b2ff);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: white;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      position: relative;
+    }
+    .heart {
+      position: fixed;
+      width: 25px;
+      height: 25px;
+      background: #ff69b4;
+      bottom: -30px;
+      transform: rotate(-45deg);
+      animation: floatUp 8s linear infinite;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background: #ff69b4;
+      border-radius: 50%;
+    }
+    .heart::before { top: -12.5px; left: 0; }
+    .heart::after { left: 12.5px; top: 0; }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(-45deg) scale(0.8); opacity: 0.8; }
+      10% { transform: translateY(-10vh) rotate(-45deg) scale(0.9); opacity: 0.9; }
+      100% { transform: translateY(-120vh) rotate(-45deg) scale(0.3); opacity: 0; }
+    }
+    .container {
+      padding: 60px 30px;
+      max-width: 800px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(5px);
+      text-align: center;
+      z-index: 10;
+      position: relative;
+    }
+    h1 {
+      font-size: 2.8em;
+      color: #fff3ff;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+    .typing p {
+      font-size: 1.15em;
+      line-height: 1.7;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.7s ease-out;
+      margin-bottom: 18px;
+      text-align: justify;
+      white-space: pre-wrap;
+    }
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<audio id="bgMusic" autoplay loop style="display: none;">
+  <source src="https://file.garden/aI-eOOhcsj3aoMC6/silent-sanctuary-music_silent-sanctuary-ikaw-lamang.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+  <h1>To My Baby 🥹🫶</h1>
+  <div class="typing" id="letter"></div>
+</div>
+
+<script>
+const lines = [
+`Hai baby, I know I can’t today, just today lang po hihi, and I know I already said some of this, but I still can’t sleep because my mind is filled with thoughts of you and what happened last night. It’s hard to rest when my heart is uneasy, and it’s uneasy because I hurt you. I keep replaying everything in my head, especially that part when I changed your middle name without thinking about how that might feel for you. I’m really sorry, baby. I’m sorry for being impatient and for not handling things with more care. I’ve been thinking about it deeply, and the truth is, I truly regret my actions. It wasn’t just a mistake, it was a failure to protect your feelings, and that’s something I never want to do again.`,
+
+`I’m not perfect. I know that very well. But I also know that love is not about being perfect, it’s about recognizing your flaws and doing everything you can to grow from them. That’s what I want to do. That’s what I’m doing. I’m still changing, still learning how to be the best version of myself for me and for you. Because this relationship, this love, it matters more to me than anything else in this world. You matter more than anything else. You’re not just someone I’m dating. You’re not a passing season. You are my home, my future, my greatest joy, and the one I want to spend every tomorrow with.`,
+
+`Every single day, I am reminded how lucky I am to call you mine. You are the most amazing girl I’ve ever known, and not a day goes by that I don’t thank God for bringing you into my life. That’s why it hurts so much whenever I fall short. I don’t ever want to be the reason your heart feels heavy. I don’t ever want to be the reason your smile fades. I want to be your peace. I want to be your soft place. I want you to feel safe with me, emotionally, mentally, physically, in every way.`,
+
+`And baby, about our upcoming meeting, the one I keep dreaming about, I can’t begin to tell you how excited I am. I’ve got a surprise planned for you, and even though I kind of gave it away already, hihi, the excitement hasn’t faded. I keep imagining the moment we finally see each other in person. After all the waiting, the late nights, the video calls, the longing, finally, I’ll get to be with you face to face. And when that day comes, I’m going to hold you so tight. I’m going to kiss you so many times. I won’t ever want to let you go.`,
+
+`No more screens. No more distance. Just you and me, standing there in real life, holding each other, feeling each other’s presence for the first time in a way we’ve only imagined. I’ll look into your eyes and tell you all the things I’ve said in my messages, but this time, you’ll hear them with my voice. You’ll feel the warmth in every word. I’ll whisper I love you right into your ears, and I’ll make sure you never forget that moment for as long as you live.`,
+
+`I hope you know, baby, that you are beautiful in every way. I know you’ve had moments when you doubted that. I know sometimes you feel like you’re not enough, or that you don’t fit into some unrealistic standard. But let me tell you this from the deepest part of my heart. I don’t care about perfect bodies, flawless skin, or model-like faces. I care about you. The real you. The you I fell in love with. The one who laughs at silly things. The one who gets shy when I compliment her. The one who’s strong even when she feels weak. The one who has so much love to give and so much light inside of her.`,
+
+`You are enough. More than enough. I never want you to think that you have to change to be loved. Not by me. Not by anyone. I love you for who you are, not who the world thinks you should be. You don’t need to wear makeup to be pretty. You don’t need to dress up to be noticed. You don’t need to pretend to be happy when you’re hurting. You just need to be you. And that is more than beautiful to me.`,
+
+`I chose you, baby. Not because you fit into a certain mold. Not because you were perfect. But because you were you. Because your soul felt like home to me. Because your heart was genuine. Because your presence made my life better in ways no one else ever has. And I will keep choosing you. Every single day. In every single version of life. In the good and the bad. In the easy and the hard. I will always choose you.`,
+
+`Please don’t ever feel like I’m going to leave. Don’t let those fears control your heart. I know you’ve been through a lot. I know it’s hard to trust that someone will stay. But I promise you, I’m not like the ones who gave up. I’m not going anywhere. I’m here for the long run. I’m here for forever. I’m here through tears, through doubts, through frustrations, through change. You can count on me, baby. I will stay. I will fight. I will love you harder every time you feel like giving up.`,
+
+`I dream of our future every single night. Not the fantasy kind, but the real one. The kind where we do life together. Where we share the same space. Where we wake up next to each other and start our mornings with cuddles and kisses. Where I cook for you and you tease me for putting too much salt. Where we do laundry together, argue about silly things, then laugh five minutes later. Where we celebrate small victories, like finishing a series, or cleaning the whole apartment, or getting through a hard week. Where we cry together when life is too much, but never feel alone, because we have each other.`,
+
+`That is the future I want. Not a perfect one, but a shared one. A life where we walk through everything together. You and me against the world. You and me in joy and in sorrow. You and me through thick and thin. I want to build that with you, baby. And I know we can. I believe in us.`,
+
+`Even our arguments, I embrace them. Because they mean we still care. They mean we are still trying. I don’t fear the fights. I fear the silence. But I know that even when we clash, we always find our way back to each other. That’s what makes us strong. That’s what makes us real. And I never want to stop choosing us, even when it’s hard. I’d rather fight with you than laugh with someone else. I’d rather cry with you than smile with someone who doesn’t know my heart. You are my forever person.`,
+
+`And when that day comes, when we finally hold each other without letting go, I will kiss your forehead, your cheeks, your lips, your hands. I will whisper I love you again and again, until it’s carved into your soul. Until you never doubt it again. I will make up for every second of distance. I will love you so deeply, so gently, so consistently, that you’ll never feel unloved again.`,
+
+`I know I said a lot already, and I’m not even close to done. Because there’s no limit to how much I want to say to you. There’s no limit to how much I love you. Every time I think I’ve said enough, I realize there’s still more I want to tell you, more I want to pour into your heart, more ways I want to express the depth of what I feel for you.`,
+
+`So tonight, baby, sleep peacefully knowing that someone out here is loving you with every breath, every heartbeat, every thought. Know that you are never alone. Know that I am always thinking of you. Know that I am always holding you close in my heart. And tomorrow, and the day after that, and every day that follows, I will keep showing up. I will keep loving you. I will keep choosing you. Always.`,
+
+`I love you more than words can say, and I will love you more with every sunrise that comes after this one.`
+];
+
+const container = document.getElementById('letter');
+let delay = 0;
+
+lines.forEach((line) => {
+  const p = document.createElement('p');
+  p.textContent = line;
+  p.style.transitionDelay = `${delay}s`;
+  container.appendChild(p);
+  setTimeout(() => {
+    p.style.opacity = 1;
+    p.style.transform = 'translateY(0)';
+  }, 100 + (delay * 1000));
+  delay += 0.2;
+});
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = `${Math.random() * 100}%`;
+  heart.style.animationDelay = `${Math.random() * 5}s`;
+  document.body.appendChild(heart);
+  setTimeout(() => { heart.remove(); }, 8000);
+}
+
+for (let i = 0; i < 50; i++) {
+  setTimeout(createHeart, i * 200);
+}
+</script>
+</body>
+</html>
